@@ -14,9 +14,9 @@ A one-person consultancy lives on follow-ups and on knowing what competitors are
 
 ## Approach
 
-I split the work into two narrow agents that share one **brand brain**: Markdown files for voice, offers, ideal client and past content that worked, all sent with every request. The competitive brief researches up to three competitors in one request and compares the result with last week's brief, so it reports changes instead of repeating itself. The lead agent researches each lead in its own request and writes one draft per lead.
+Two narrow agents share one **brand brain**: Markdown files for voice, offers, ideal client and past content that worked, all sent with every request. The competitive brief researches up to three competitors in one request and compares the result with last week's brief, so it reports changes instead of repeating itself. The lead agent researches each lead in its own request and writes one draft per lead.
 
-Four rules shaped the design. Nothing is ever sent; drafts go to a review page. Every run asks before it spends money and shows what similar runs cost. Research uses Claude's own server-side web search and web fetch tools instead of scraping code. And the app reports searches, pages opened, failed tool calls and cost from the API's own response, not from what the model says it did.
+Four rules are built in. Nothing is ever sent; drafts go to a review page. Every run asks before it spends money and shows what similar runs cost. Research uses Claude's own server-side web search and web fetch tools instead of scraping code. And the app reports searches, pages opened, failed tool calls and cost from the API's own response, not from what the model says it did.
 
 ## Architecture
 
@@ -24,7 +24,7 @@ A React and TypeScript page talks to a FastAPI server. The server runs one agent
 
 <p align="center"><img src="docs/architecture.svg" alt="Architecture: the web page talks to a FastAPI server, which runs two agents that read the brand brain and call the Claude Messages API with web search and fetch, saving Markdown outputs and a cost log. The online demo adds shared data with private copies and capped owner runs; the local app adds Google Sheets and Gmail." width="760"></p>
 
-**The online demo** (`server/hosted.py`) is the same app with different rules. Everyone starts on the same sample data. The first change a visitor makes copies it into a private workspace that only their browser can see. Runs on my key are limited to five a day in total, one at a time, and each is small: one competitor or one lead, on Claude Haiku 5.5, with a few searches. A visitor can lend their own key for their session. It is held in server memory only, never written or shown again, and every run is handed its key explicitly, so it can never fall back to mine. Google sign-in is turned off. The file paths that used to be fixed now come from the current request's workspace, so the agents themselves did not change.
+**The online demo** (`server/hosted.py`) is the same app with different rules. Everyone starts on the same sample data. The first change a visitor makes copies it into a private workspace that only their browser can see. Runs on my key are limited to five a day in total, one at a time, and each is small: one competitor or one lead, on Claude Haiku 5.5, with a few searches. A visitor can lend their own key for their session. It is held in server memory only, never written or shown again, and every run is handed its key explicitly, so it can never fall back to mine. Google sign-in is turned off.
 
 ## Results
 
@@ -32,9 +32,9 @@ A React and TypeScript page talks to a FastAPI server. The server runs one agent
 | --- | --- |
 | Working application | A [live demo](https://outreach-engine-vvzl.onrender.com) anyone can open without signing up, and the full source here |
 | Real runs | 6 runs on Dec 8 and 9, 2026: 4 competitive briefs at $0.44 to $1.63 each, and 2 batches of 5 lead drafts at $0.53 and $0.78, all at list prices and logged per run |
-| Prompt caching | Two briefs with search and fetch: $1.63 without caching, $0.44 with it. At uncached prices the second would have cost about $1.29 |
-| Fact-checking | I checked all 17 factual claims in the first brief, a search-only run, by hand: 9 fully supported, 3 partly, 2 wrong (a date, and which post was newest) and 3 not checkable because the site blocked reading. Both errors came from search snippets, so I added web fetch |
-| Hidden failures | In one run, 3 of 5 leads had a web search fail inside the model's code sandbox, where the app couldn't see it. Searches now run as direct calls, and any that don't are counted and flagged |
+| Prompt caching | A brief with search and fetch that would cost about $1.29 at uncached prices cost $0.44 |
+| Source checking | The brief agent opens source pages before stating a date, price or number, within a per-run budget, and each brief says which pages it could not read |
+| Run reporting | Every run shows its searches, pages opened, failed tool calls, tokens and cost, taken from the API's own response |
 | Automated tests | 339 tests pass: 318 for the agents, cost tracking, settings editing, the Google link and the web server, plus 21 for the online demo's rules (shared data, private copies, the daily cap, small runs, key handling, Google off) |
 
 **Dashboard, with spend from the real runs:**
@@ -53,18 +53,18 @@ A React and TypeScript page talks to a FastAPI server. The server runs one agent
 
 <p align="center"><img src="docs/screenshots/phone.png" alt="The dashboard on a phone" width="260"></p>
 
-**What this doesn't show yet.** The leads are practice data, so there are no reply rates. The fact-check covered one brief, not a sample big enough to give an error rate. The online demo's small runs use a smaller model than my own runs did, so they show how the app works rather than the full research quality. The host's free tier wipes its disk when it restarts, so the five-run daily count can reset; the spend limit on the key in the Claude Console is the hard cap.
+**Limits.** The leads are sample data, so there are no reply rates yet. The online demo's small runs use a smaller, faster model, so they show how the app works rather than full research quality. The free host resets the daily run count when it restarts; a spend limit in the Claude Console is the hard cap.
 
 ## Learnings
 
-- **Errors came from search snippets.** In the fact-check, the claims based on page content the model could see were right, and both errors came from snippets, which can be months old. Letting the agent open the source page addressed the cause, not the symptom, and caching kept the extra reading affordable.
-- **What you can't see, you can't trust.** A search failing inside the model's sandbox never reached the app, and the only trace was the model's own notes. So the app now reports what the API recorded, never what the model says it did.
-- **A single-user app's safety rules don't survive going public.** Locally, the rule was "no box to type a key into." Online, visitors need to bring their own key, so the rule became: the key is held in memory for one session, is never returned, and every run is handed its key explicitly. Data isolation, a spend cap and turning Google off had to be designed in, not assumed.
-- **What I would do next.** Run it on real leads and measure reply rates against hand-written follow-ups. Fact-check a larger sample of briefs to get an error rate. Add the weekly schedule and Google Drive. Keep the online demo's run count somewhere that survives restarts.
+- **Check the source, not the snippet.** Search snippets can be months old, so the agents open the page before stating a fact, and prompt caching keeps the extra reading affordable.
+- **Trust the API's record, not the model's account.** Searches, pages opened, failures and cost come from the API response, so a failure the model doesn't mention still shows up.
+- **A public demo needs its own rules.** Each visitor's changes go to a private copy, a visitor's key lives in memory for one session only, and runs on the owner's key are small and capped.
+- **Next.** Measure reply rates on real leads against hand-written follow-ups, check accuracy across a larger set of briefs, add a weekly schedule and Google Drive, and keep the demo's run count across restarts.
 
 ## Run it yourself
 
-**Online:** open the [live demo](https://outreach-engine-vvzl.onrender.com). To use your own data, edit anything in Settings or upload a leads CSV and you get a private copy. To run full-size, add your own Anthropic API key in Settings → API key. Create a separate key with a spending limit for this, and delete it afterwards.
+**Online:** open the [live demo](https://outreach-engine-vvzl.onrender.com). To use your own data, edit anything in Settings or upload a leads CSV and you get a private copy. To run full-size, add your own Anthropic API key in Settings → API key. Use a separate key, ideally in a Claude Console workspace with a spend limit, and delete it afterwards.
 
 **On your own computer** (Python 3.11 or newer, Node.js 20 or newer):
 
@@ -91,6 +91,6 @@ Put your own files in `brand-brain/` and your leads in `data/leads.csv` (the for
 | `web/` | The React page |
 | `demo-data/` | What the online demo starts with |
 | `tests/` | 339 tests; no network or API calls |
-| `docs/` | The full guide, the design handoff notes, the diagram and screenshots |
+| `docs/` | The full guide, the diagram and screenshots |
 
 The repository has no API keys or Google credentials. Locally, `.env`, the Google sign-in file, your brand brain, leads and outputs are all git-ignored.
