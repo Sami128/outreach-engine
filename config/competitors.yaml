@@ -1,0 +1,18 @@
+# Competitors tracked by the competitive brief agent.
+# Each entry: name, website, one-line positioning, LinkedIn page.
+
+competitors:
+  - name: Animalz
+    website: https://www.animalz.co
+    positioning: Content marketing agency for B2B SaaS, known for long-form thought leadership and brand-building content.
+    linkedin: https://www.linkedin.com/company/animalz
+
+  - name: Siege Media
+    website: https://www.siegemedia.com
+    positioning: SEO-first content marketing agency that pairs keyword-driven content with design and link building.
+    linkedin: https://www.linkedin.com/company/siege-media
+
+  - name: Grow and Convert
+    website: https://www.growandconvert.com
+    positioning: Content marketing agency focused on bottom-of-funnel "pain point SEO" content that drives conversions, not just traffic.
+    linkedin: https://www.linkedin.com/company/grow-and-convert
