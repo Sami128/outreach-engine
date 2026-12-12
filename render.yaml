@@ -1,0 +1,12 @@
+# Deploys the online demo to Render's free tier: Dashboard → New → Blueprint → this repo.
+services:
+  - type: web
+    name: outreach-engine
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/status
+    envVars:
+      - key: ANTHROPIC_API_KEY   # the owner's key, for the capped small runs; set it in the dashboard
+        sync: false
+      - key: OE_OWNER_RUNS_PER_DAY
+        value: "5"
