@@ -2,7 +2,7 @@
 
 **Two AI Agents for a One-Person Marketing Business: Competitor Briefs and Researched Lead Follow-Ups**
 
-Outreach Engine researches a consultant's competitors and new leads on the web, then writes a weekly competitive brief and a short follow-up email for each lead, in the consultant's own voice. It only drafts. Nothing is ever sent. It is a web app on the Claude API, built with Claude Code, and ported from an agent system I first built in Claude Cowork.
+Outreach Engine researches a consultant's competitors and new leads on the web, then writes a weekly competitive brief and a short follow-up email for each lead, in the consultant's own voice. It only drafts. Nothing is ever sent. It is a web app on the Claude API, built with Claude Code.
 
 [Live demo](https://outreach-engine-vvzl.onrender.com) · [Portfolio](https://sami128.github.io/#outreach-engine) · [Full guide](docs/GUIDE.md)
 
@@ -17,8 +17,6 @@ A one-person consultancy lives on follow-ups and on knowing what competitors are
 I split the work into two narrow agents that share one **brand brain**: Markdown files for voice, offers, ideal client and past content that worked, all sent with every request. The competitive brief researches up to three competitors in one request and compares the result with last week's brief, so it reports changes instead of repeating itself. The lead agent researches each lead in its own request and writes one draft per lead.
 
 Four rules shaped the design. Nothing is ever sent; drafts go to a review page. Every run asks before it spends money and shows what similar runs cost. Research uses Claude's own server-side web search and web fetch tools instead of scraping code. And the app reports searches, pages opened, failed tool calls and cost from the API's own response, not from what the model says it did.
-
-It started as two agents in Claude Cowork. I rebuilt it as a standalone app so it could track the cost of every run and connect to Google Sheets and Gmail, with a weekly schedule planned. For the portfolio I added an online mode. Putting a single-user app on the public internet raised new problems: whose key pays, whose data a visitor sees, and what one visitor can change for another.
 
 ## Architecture
 
