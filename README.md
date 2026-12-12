@@ -6,7 +6,7 @@ Outreach Engine researches a consultant's competitors and new leads on the web, 
 
 [Live demo](https://outreach-engine-vvzl.onrender.com) · [Portfolio](https://sami128.github.io/#outreach-engine) · [Full guide](docs/GUIDE.md)
 
-The demo opens on sample data: a fictional positioning consultant, five made-up leads, and three real content agencies researched from their public pages. Anyone can run it on my key, five small runs a day in total. To use your own data and run it at full size, add your own Anthropic API key in Settings. It runs on a free host that sleeps when idle, so the first visit can take about a minute to load.
+The demo opens on sample data: a fictional positioning consultant, five made-up leads, and three real content agencies researched from their public pages. Every page already shows the results of real runs. To run the agents yourself, add your own Anthropic API key in Settings; the server holds it in memory for your browser session only and never saves it. It runs on a free host that sleeps when idle, so the first visit can take about a minute to load.
 
 ## Problem
 
@@ -24,7 +24,7 @@ A React and TypeScript page talks to a FastAPI server. The server runs one agent
 
 <p align="center"><img src="docs/architecture.svg" alt="Architecture: the web page talks to a FastAPI server, which runs two agents that read the brand brain and call the Claude Messages API with web search and fetch, saving Markdown outputs and a cost log. The online demo adds shared data with private copies and capped owner runs; the local app adds Google Sheets and Gmail." width="760"></p>
 
-**The online demo** (`server/hosted.py`) is the same app with different rules. Everyone starts on the same sample data. The first change a visitor makes copies it into a private workspace that only their browser can see. Runs on my key are limited to five a day in total, one at a time, and each is small: one competitor or one lead, on Claude Haiku 5.5, with a few searches. A visitor can lend their own key for their session. It is held in server memory only, never written or shown again, and every run is handed its key explicitly, so it can never fall back to mine. Google sign-in is turned off.
+**The online demo** (`server/hosted.py`) is the same app with different rules. Everyone starts on the same sample data. The first change a visitor makes copies it into a private workspace that only their browser can see. Visitors run the agents with their own key. It is held in server memory for their session only, never written or shown again, and every run is handed its key explicitly, so no run can fall back to another key. The server can also offer a few free runs on the owner's key, capped at five small runs a day in total (one competitor or one lead, on Claude Haiku 5.5); the live demo has this switched off. Google sign-in is turned off.
 
 ## Results
 
@@ -53,18 +53,18 @@ A React and TypeScript page talks to a FastAPI server. The server runs one agent
 
 <p align="center"><img src="docs/screenshots/phone.png" alt="The dashboard on a phone" width="260"></p>
 
-**Limits.** The leads are sample data, so there are no reply rates yet. The online demo's small runs use a smaller, faster model, so they show how the app works rather than full research quality. The free host resets the daily run count when it restarts; a spend limit in the Claude Console is the hard cap.
+**Limits.** The leads are sample data, so there are no reply rates yet.
 
 ## Learnings
 
 - **Check the source, not the snippet.** Search snippets can be months old, so the agents open the page before stating a fact, and prompt caching keeps the extra reading affordable.
 - **Trust the API's record, not the model's account.** Searches, pages opened, failures and cost come from the API response, so a failure the model doesn't mention still shows up.
 - **A public demo needs its own rules.** Each visitor's changes go to a private copy, a visitor's key lives in memory for one session only, and runs on the owner's key are small and capped.
-- **Next.** Measure reply rates on real leads against hand-written follow-ups, check accuracy across a larger set of briefs, add a weekly schedule and Google Drive, and keep the demo's run count across restarts.
+- **Next.** Measure reply rates on real leads against hand-written follow-ups, check accuracy across a larger set of briefs, and add a weekly schedule and Google Drive.
 
 ## Run it yourself
 
-**Online:** open the [live demo](https://outreach-engine-vvzl.onrender.com). To use your own data, edit anything in Settings or upload a leads CSV and you get a private copy. To run full-size, add your own Anthropic API key in Settings → API key. Use a separate key, ideally in a Claude Console workspace with a spend limit, and delete it afterwards.
+**Online:** open the [live demo](https://outreach-engine-vvzl.onrender.com). To use your own data, edit anything in Settings or upload a leads CSV and you get a private copy. To run the agents, add your own Anthropic API key in Settings → API key. Use a separate key, ideally in a Claude Console workspace with a spend limit, and delete it afterwards.
 
 **On your own computer** (Python 3.11 or newer, Node.js 20 or newer):
 
