@@ -1,9 +1,8 @@
 # Outreach Engine: full guide
 
-The detailed guide to running and configuring the app on your own computer. (The app was called Marketing Engine while it was built; the folder and some file names still use that name.) The project write-up is in the [README](../README.md).
+The detailed guide to running and configuring the app on your own computer. The project write-up is in the [README](../README.md).
 
-Standalone marketing agents built on the Anthropic API, ported from an agent
-system originally built in Claude Cowork.
+Two marketing agents built on the Claude API.
 
 There are two agents. They share one brand brain, one LLM client and the same
 research tools.
@@ -18,8 +17,8 @@ The second drafts **lead follow-up emails**. It reads a CSV of leads, researches
 each one in its own request, and writes a short email in the consultant's
 voice. Every draft goes into one file for review. Nothing is ever sent.
 
-Both agents run from the command line. A local **web app** is being built on
-top of them, page by page; see [Web app](#web-app).
+Both agents run from the command line or from a local **web app**; see
+[Web app](#web-app).
 
 It can also import leads from Google Sheets and put reviewed drafts in Gmail.
 Planned next: Google Drive, and a schedule.
@@ -307,7 +306,7 @@ Treat a brief as a research draft, not a verified report.
   claims still rest on search snippets, which can be weeks or months old. The
   brief's own "Checked" line says what it could not read. A brief written
   without a single search is flagged in the summary. Set
-  `llm.web_fetch_max_uses` to 0 to go back to search only.
+  `llm.web_fetch_max_uses` to 0 to use search only.
 - **The baseline is the model's own earlier output.** It is labelled as
   unverified in the request, but an error in last week's brief can still
   carry into this week's. Use `--no-baseline` for a brief that stands alone.
@@ -315,18 +314,13 @@ Treat a brief as a research draft, not a verified report.
   calls search and fetch itself, and a refused or failed call shows up as a
   warning. With `llm.direct_tool_calls` set to `false`, the model may run them
   inside a code sandbox to filter results first. That uses fewer tokens, but a
-  failure in there never reaches the app. In one live run before this setting
-  existed, three of five leads had a search fail that way with no warning; only
-  the model's own notes mentioned it. The app now counts such calls and warns.
-- **Links are written by the model.** The app does not verify them. In the
-  first run the API returned no citation objects, so the inline links were the
-  only sourcing.
-- **Check details before you act on them.** A manual check of the first
-  brief's 17 factual claims found 9 fully supported by the cited pages, 3
-  partly supported, 2 wrong (a date, and which post was newest) and 3 that
-  could not be checked because the site blocked the reader. That run had
-  search only: claims taken from pages the model could see were right, and
-  the errors came from search snippets. Web fetch was added in response.
+  failure in there never reaches the app. The app counts such calls and warns.
+- **Links are written by the model.** The app does not verify them. When the
+  API returns citation objects they are attached; otherwise the inline links
+  are the only sourcing.
+- **Check details before you act on them.** Claims taken from pages the
+  model opened are the most reliable; claims resting on search snippets can be
+  out of date. Open the cited page before acting on a date, price or number.
 
 ## Configuration
 
