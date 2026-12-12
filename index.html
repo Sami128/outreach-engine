@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://api.anthropic.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Outreach Engine — live demo</title>
+<meta name="description" content="Two AI agents for a solo consultant: lead research with follow-up drafts, and a weekly competitor brief. Every draft and link is checked by code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <h1>Outreach Engine</h1>
+    <div class="tape" aria-hidden="true"></div>
+    <p class="lede">Two AI agents for a solo consultant. One researches new leads and drafts a follow-up email for each. The other researches competitors and writes a weekly brief. Code checks every draft and every link before you see it.</p>
+    <ul class="links">
+      <li><a href="https://github.com/Sami128/outreach-engine">Source and write-up on GitHub</a></li>
+      <li><a href="https://sami128.github.io/#outreach-engine">Portfolio</a></li>
+    </ul>
+  </header>
+
+  <section class="modebar" aria-label="Demo mode">
+    <div class="seg" role="radiogroup" aria-label="Choose how to use the demo">
+      <button type="button" role="radio" aria-checked="true" data-mode="sample">Sample run <span>no setup</span></button>
+      <button type="button" role="radio" aria-checked="false" data-mode="live">Run with your own data <span>your API key</span></button>
+    </div>
+    <p class="mode-note" id="mode-note"></p>
+
+    <div class="keypanel" id="keypanel" hidden>
+      <div class="field">
+        <label for="api-key">Anthropic API key</label>
+        <div class="inline">
+          <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+          <button type="button" class="ghost" id="toggle-key" aria-pressed="false">Show</button>
+        </div>
+        <label class="check"><input type="checkbox" id="remember-key"> Keep it until I close this tab</label>
+      </div>
+      <div class="field">
+        <label for="model">Model</label>
+        <select id="model"></select>
+      </div>
+      <div class="field">
+        <label for="searches">Web searches per lead or competitor</label>
+        <select id="searches">
+          <option value="3">Up to 3 (faster, cheaper)</option>
+          <option value="5" selected>Up to 5</option>
+          <option value="8">Up to 8 (more thorough)</option>
+        </select>
+      </div>
+      <p class="fine">Your key goes only from this page straight to <code>api.anthropic.com</code>. It is never sent anywhere else or saved on a server. Use a separate key with a spending limit, and delete it when you're done. <a href="#" data-tab-link="setup">Setup guide</a></p>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-leads" aria-controls="panel-leads" aria-selected="true" data-tab="leads">Lead follow-ups</button>
+    <button role="tab" id="tab-brief" aria-controls="panel-brief" aria-selected="false" data-tab="brief">Weekly competitor brief</button>
+    <button role="tab" id="tab-brand" aria-controls="panel-brand" aria-selected="false" data-tab="brand">Brand brain</button>
+    <button role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" data-tab="setup">Setup guide</button>
+  </nav>
+
+  <!-- Lead follow-ups -->
+  <section class="panel" id="panel-leads" role="tabpanel" aria-labelledby="tab-leads">
+    <div class="intro">
+      <p>For each lead, the agent searches the web for the company and the person, checks them against the ideal client profile, picks one offer and drafts an email in the brand's voice. Code then checks the draft against the voice guide's rules and confirms every research link came from a real search result. If a check fails, the agent gets the failures back and fixes them once.</p>
+    </div>
+    <div class="inputs">
+      <div class="field grow">
+        <label for="leads-csv">Leads (CSV: Name, Company, Role, Source, Notes; optional Email, Status)</label>
+        <textarea id="leads-csv" rows="7" spellcheck="false"></textarea>
+        <div class="row">
+          <label class="file">Upload CSV<input type="file" id="leads-file" accept=".csv,text/csv"></label>
+          <button type="button" class="ghost" id="leads-sample">Use practice leads</button>
+          <button type="button" class="ghost" id="leads-template">Download template</button>
+          <span class="status" id="leads-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="primary" id="run-leads">Show the recorded run</button>
+      <button type="button" class="ghost" id="stop-leads" hidden>Stop</button>
+      <span class="progress" id="leads-progress" aria-live="polite"></span>
+    </div>
+    <div id="leads-out"></div>
+  </section>
+
+  <!-- Competitive brief -->
+  <section class="panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief" hidden>
+    <div class="intro">
+      <p>The agent researches each competitor's past 7 days (LinkedIn first, then site, blog, news and podcasts), compares them with the consultant's offers and sets a threat level. A final step writes the summary, opportunities, steal-worthy ideas and next actions. Every activity link is checked against the run's search results.</p>
+    </div>
+    <div class="field">
+      <label for="competitors">Competitors (up to 3: a <code>## Name</code> heading per competitor, or one per line as <code>Name | website</code>)</label>
+      <textarea id="competitors" rows="7" spellcheck="false"></textarea>
+      <div class="row">
+        <button type="button" class="ghost" id="comp-sample">Use practice competitors</button>
+        <span class="status" id="comp-status" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="primary" id="run-brief">Show the recorded brief</button>
+      <button type="button" class="ghost" id="stop-brief" hidden>Stop</button>
+      <span class="progress" id="brief-progress" aria-live="polite"></span>
+    </div>
+    <div id="brief-out"></div>
+  </section>
+
+  <!-- Brand brain -->
+  <section class="panel" id="panel-brand" role="tabpanel" aria-labelledby="tab-brand" hidden>
+    <div class="intro">
+      <p>These Markdown files tell both agents who the business is: how it writes, what it sells and who it sells to. They are sent with every request and cached, so each extra lead reuses them at a lower cost. The sample files describe a fictional positioning consultant.</p>
+    </div>
+    <div class="brand">
+      <div class="filelist" role="listbox" aria-label="Brand files" id="filelist"></div>
+      <div class="editor">
+        <p class="hint" id="file-hint"></p>
+        <textarea id="file-text" rows="18" spellcheck="false" aria-labelledby="file-hint"></textarea>
+        <div class="row">
+          <label class="file">Upload .md files<input type="file" id="brand-files" accept=".md,.markdown,.txt,text/markdown,text/plain" multiple></label>
+          <button type="button" class="ghost" id="brand-download">Download this file</button>
+          <button type="button" class="ghost" id="brand-reset">Reset to sample</button>
+          <button type="button" class="ghost" id="brand-clear">Start blank</button>
+        </div>
+        <ul class="problems" id="brand-problems" aria-live="polite"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Setup guide -->
+  <section class="panel guide" id="panel-setup" role="tabpanel" aria-labelledby="tab-setup" hidden>
+    <h2>Run it on your own business</h2>
+    <p>About 10 minutes. You need an Anthropic API account with a little credit. Nothing you type here is saved: reloading the page clears it, so download any files you edit.</p>
+    <ol class="steps">
+      <li>
+        <h3>Get an API key</h3>
+        <p>In the <a href="https://platform.claude.com/">Claude Console</a>, create a new API key just for this demo. Set a monthly spend limit on its workspace, and delete the key when you're done. Web search must be allowed for your organization (it is unless an admin turned it off).</p>
+      </li>
+      <li>
+        <h3>Write your brand brain</h3>
+        <p>Open the <a href="#" data-tab-link="brand">Brand brain</a> tab and replace the sample files with your own, or upload them. Three are required:</p>
+        <ul>
+          <li><strong>voice-guide.md</strong>: your tone and writing rules, with a line like <code>- Avoid: synergy, utilize</code>. Those words are checked in every draft.</li>
+          <li><strong>offers.md</strong>: one <code>## heading</code> per offer, with what it is, price, who it's for and the result. The checker uses the headings to confirm each email pitches one offer.</li>
+          <li><strong>ideal-client-profile.md</strong>: who you sell to, their pain points and buying signals.</li>
+        </ul>
+        <p>Optional: <strong>content-examples.md</strong> (past posts and emails that worked, used for proof points) and two refinements files with standing corrections, one line each.</p>
+      </li>
+      <li>
+        <h3>Add your leads</h3>
+        <p>Use a CSV with the columns <code>Name, Company, Role, Source, Notes</code>. <code>Email</code> and <code>Status</code> are optional. With a Status column, only rows marked <code>New</code> are processed. From Google Sheets: File → Download → Comma-separated values. Never leave Notes blank. One line of context ("just raised a Series A") is what makes an email specific.</p>
+      </li>
+      <li>
+        <h3>Add up to three competitors</h3>
+        <p>One <code>## Name</code> block each, with the website and the social accounts to check. Three is the limit because more turns the brief into noise.</p>
+      </li>
+      <li>
+        <h3>Run, review, then send yourself</h3>
+        <p>Switch to <strong>Run with your own data</strong>, paste your key and run. Each draft shows which checks passed. <strong>Open in Gmail</strong> opens a compose window with the draft filled in. Nothing is ever sent automatically.</p>
+      </li>
+    </ol>
+    <h2>What a run costs</h2>
+    <p>Each lead or competitor uses up to the number of web searches you choose. Anthropic charges $10 per 1,000 searches, plus normal token costs for the model you pick (see <a href="https://www.anthropic.com/pricing">Anthropic's pricing</a>). The brand files are cached after the first request, so later leads in the same run read them at a lower rate. After each run, the usage line shows tokens, cached tokens and searches.</p>
+    <h2>Where your data goes</h2>
+    <p>This page has no server. Your key, leads and brand files go only to Anthropic's API, under your own key and account terms. The page's security policy blocks connections to any other address.</p>
+    <h2>The automated version</h2>
+    <p>The project started as two skills in a Claude project with the Google Drive and Gmail connectors. That version reads new rows from a Google Sheet, saves each email as a Gmail draft and saves dated reports to the project. The README on <a href="https://github.com/Sami128/outreach-engine">GitHub</a> explains how to set it up.</p>
+  </section>
+
+  <footer class="foot">
+    <p>Built by <a href="https://sami128.github.io/">Sami Ahmady</a> with AI-assisted coding. Sample data is fictional, except the three practice competitors, which are real agencies researched from public pages on Dec 8, 2026.</p>
+  </footer>
+</main>
+</body>
+</html>
