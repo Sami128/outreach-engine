@@ -1,0 +1,41 @@
+# Secrets
+.env
+# The Google sign-in file, under the name the app uses or the name Google downloads it as.
+google-client.json
+client_secret*.json
+
+# Virtual environment
+.venv/
+
+# Generated reports (keep the folder, not its contents)
+outputs/*
+!outputs/.gitkeep
+
+# Brand-brain context files hold real business details; never commit them.
+# (They are still sent to the API as part of each prompt.)
+brand-brain/*
+!brand-brain/.gitkeep
+!brand-brain/README.md
+
+# Leads are real people's details; never commit them. The example file is made up.
+data/*
+!data/leads.example.csv
+
+# Earlier versions of files edited on the Settings page. They can hold brand-brain text.
+backups/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Web app: installed packages and the built page
+web/node_modules/
+web/dist/
+
+# OS
+.DS_Store
+
+# R console history (written by R/RStudio when launched from this folder)
+.Rhistory
+
