@@ -28,6 +28,9 @@ function KeyStatus() {
   } else if (status?.hosted?.visitor_key) {
     dot = "bg-ok";
     label = "Using your API key";
+  } else if (status?.hosted && !status.hosted.owner_runs.configured) {
+    dot = "bg-warn";
+    label = "Online demo: add your API key to run";
   } else if (status?.hosted) {
     const left = status.hosted.owner_runs.left;
     dot = left > 0 ? "bg-warn" : "bg-bad";

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { api } from "../lib/api";
 import type { AgentName, TypicalCost } from "../lib/api";
@@ -33,8 +34,11 @@ export function RunConfirm({
   const isBrief = agent === "competitive_brief";
   const demo = status?.demo ?? false;
   const hosted = status?.hosted;
-  // Online demo without a key of the visitor's own: a small run on the owner's key.
-  const small = hosted !== undefined && !hosted.visitor_key;
+  // Online demo without a key of the visitor's own: a small run on the owner's key, when the
+  // server has one; otherwise the visitor has to add a key before anything can run.
+  const small = hosted !== undefined && !hosted.visitor_key && hosted.owner_runs.configured;
+  const needsKey = hosted !== undefined && !hosted.visitor_key && !hosted.owner_runs.configured;
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!small || !isBrief) return;
@@ -53,7 +57,11 @@ export function RunConfirm({
   }, [small, isBrief]);
 
   let cost: string;
-  if (small && hosted) {
+  if (needsKey) {
+    cost =
+      "To run the agents in the online demo, add your own Anthropic API key in Settings first. " +
+      "It is held in memory for this browser only and never saved.";
+  } else if (small && hosted) {
     const runs = hosted.owner_runs;
     const what = isBrief
       ? `researches one competitor with up to ${hosted.small_run.brief_searches} web searches`
@@ -114,9 +122,21 @@ export function RunConfirm({
           <Button onClick={close} disabled={busy}>
             Cancel
           </Button>
-          <Button variant="primary" onClick={confirm} busy={busy}>
-            {isBrief ? "Run brief" : "Draft follow-ups"}
-          </Button>
+          {needsKey ? (
+            <Button
+              variant="primary"
+              onClick={() => {
+                close();
+                navigate("/settings?tab=key");
+              }}
+            >
+              Add my API key
+            </Button>
+          ) : (
+            <Button variant="primary" onClick={confirm} busy={busy}>
+              {isBrief ? "Run brief" : "Draft follow-ups"}
+            </Button>
+          )}
         </>
       }
     >
@@ -144,7 +164,7 @@ export function RunConfirm({
           </select>
         </label>
       )}
-      {isBrief && baseline && !small && (
+      {isBrief && baseline && !small && !needsKey && (
         <label className="mt-4 flex items-start gap-2.5">
           <input
             type="checkbox"
