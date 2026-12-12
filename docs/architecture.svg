@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" width="800" height="470" font-family="IBM Plex Sans, Segoe UI, Arial, sans-serif">
+  <title>Outreach Engine architecture</title>
+  <desc>A React page talks to a FastAPI server. The server runs the two agents in the background and streams their progress. The agents read the brand brain and send one request per brief or per lead to Claude with web search and web fetch. Results are saved as Markdown with a run log of costs. In the online demo, each visitor works in the shared folder or a private copy, and runs use either the visitor's key or a capped owner key.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2B2420"/></marker>
+    <style>
+      .box{fill:#FFFDF9;stroke:#2B2420;stroke-width:1.5}
+      .api{fill:#F8E3D6;stroke:#2B2420;stroke-width:1.5}
+      .host{fill:#EFE9E0;stroke:#8A7D70;stroke-width:1.2;stroke-dasharray:5 4}
+      .t{font-size:14px;font-weight:600;fill:#2B2420}
+      .s{font-size:11.5px;fill:#5E534A}
+      .l{font-size:11px;fill:#2B2420}
+      .line{stroke:#2B2420;stroke-width:1.5;fill:none;marker-end:url(#a)}
+    </style>
+  </defs>
+  <rect width="800" height="470" fill="#F7F3EE"/>
+
+  <rect class="box" x="24" y="24" width="200" height="96" rx="8"/>
+  <text x="40" y="50" class="t">Web page</text>
+  <text x="40" y="70" class="s">React, TypeScript, Tailwind</text>
+  <text x="40" y="88" class="s">Dashboard · Brief · Leads</text>
+  <text x="40" y="104" class="s">Settings (file editor, budgets)</text>
+
+  <rect class="box" x="300" y="24" width="220" height="96" rx="8"/>
+  <text x="316" y="50" class="t">FastAPI server</text>
+  <text x="316" y="70" class="s">one run at a time, in a thread</text>
+  <text x="316" y="88" class="s">progress as server-sent events</text>
+  <text x="316" y="104" class="s">asks before any run is paid for</text>
+  <path class="line" d="M224 64 L298 64"/>
+  <path class="line" d="M298 90 L226 90"/>
+  <text x="236" y="58" class="l">API</text>
+  <text x="236" y="104" class="l">events</text>
+
+  <rect class="box" x="300" y="160" width="220" height="104" rx="8"/>
+  <text x="316" y="186" class="t">Two agents</text>
+  <text x="316" y="206" class="s">Competitive brief: one request,</text>
+  <text x="316" y="221" class="s">up to 3 competitors, vs last brief</text>
+  <text x="316" y="240" class="s">Lead follow-ups: one request</text>
+  <text x="316" y="255" class="s">per lead, one draft each</text>
+  <path class="line" d="M410 120 L410 158"/>
+
+  <rect class="box" x="24" y="160" width="200" height="104" rx="8"/>
+  <text x="40" y="186" class="t">Brand brain + config</text>
+  <text x="40" y="206" class="s">voice, offers, ideal client,</text>
+  <text x="40" y="221" class="s">content examples, agent files,</text>
+  <text x="40" y="236" class="s">competitors, model budgets</text>
+  <path class="line" d="M224 212 L298 212"/>
+
+  <rect class="api" x="580" y="160" width="196" height="104" rx="8"/>
+  <text x="596" y="186" class="t">Claude Messages API</text>
+  <text x="596" y="206" class="s">web search + web fetch</text>
+  <text x="596" y="221" class="s">(server-side tools)</text>
+  <text x="596" y="240" class="s">prompt caching, streaming,</text>
+  <text x="596" y="255" class="s">pause and resume</text>
+  <path class="line" d="M520 212 L578 212"/>
+
+  <rect class="box" x="300" y="304" width="220" height="70" rx="8"/>
+  <text x="316" y="330" class="t">Outputs</text>
+  <text x="316" y="350" class="s">dated Markdown briefs and drafts,</text>
+  <text x="316" y="365" class="s">run log with tokens and cost</text>
+  <path class="line" d="M410 264 L410 302"/>
+
+  <rect class="host" x="24" y="300" width="250" height="150" rx="8"/>
+  <text x="40" y="324" class="t">Online demo only</text>
+  <text x="40" y="344" class="s">shared data for everyone; the first</text>
+  <text x="40" y="359" class="s">edit makes a private copy</text>
+  <text x="40" y="378" class="s">owner's key: 5 small runs a day</text>
+  <text x="40" y="393" class="s">visitor's key: in memory, never stored</text>
+  <text x="40" y="412" class="s">every run gets its key explicitly</text>
+  <text x="40" y="431" class="s">Google sign-in turned off</text>
+
+  <rect class="host" x="560" y="300" width="216" height="150" rx="8"/>
+  <text x="576" y="324" class="t">Local app only</text>
+  <text x="576" y="344" class="s">key read from .env, never</text>
+  <text x="576" y="359" class="s">shown on the page</text>
+  <text x="576" y="378" class="s">Google Sheets import and</text>
+  <text x="576" y="393" class="s">Gmail drafts (drafts only,</text>
+  <text x="576" y="408" class="s">after a Reviewed tick)</text>
+</svg>
