@@ -84,8 +84,9 @@ const BriefView = memo(function BriefView({ brief }: { brief: BriefDetail }) {
                   href={`#${competitor.id}`}
                   className="flex h-full flex-col gap-2 rounded-xl border border-line bg-sunken/50 p-4 hover:border-line-strong"
                 >
-                  <span className="flex flex-wrap items-start justify-between gap-2">
-                    <span className="font-medium text-ink">{competitor.name}</span>
+                  {/* The badge stays top right; a long name wraps beside it instead of pushing it down. */}
+                  <span className="flex items-start justify-between gap-2">
+                    <span className="min-w-0 font-medium text-ink">{competitor.name}</span>
                     <Badge tone={threatTone(competitor.level)}>{competitor.level}</Badge>
                   </span>
                   <span className="line-clamp-3 text-[13px] text-muted">

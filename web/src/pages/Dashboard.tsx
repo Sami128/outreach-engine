@@ -118,7 +118,7 @@ function LastBrief({ brief, run, disabled }: { brief: BriefCard | null; run: () 
                   key={threat.competitor}
                   className="flex items-center justify-between gap-3 border-b border-line py-2.5"
                 >
-                  <span className="font-medium text-ink">{threat.competitor}</span>
+                  <span className="min-w-0 font-medium text-ink">{threat.competitor}</span>
                   <Badge tone={threatTone(threat.level)}>{threat.level} threat</Badge>
                 </li>
               ))}
