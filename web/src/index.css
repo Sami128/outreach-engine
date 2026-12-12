@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+/* Dark mode follows the data-theme attribute on <html>, set from the user's choice. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+  Sharper editorial palette. Warm paper and ink, one terracotta accent, hairline rules
+  instead of shadows. Dark mode is a deep near-black with near-white text.
+  Status colors are solid fills, chosen to stay clearly apart from the accent and
+  to read at a glance on the warm backgrounds in both modes.
+
+  Every text color (ink, muted, faint, accent-ink, bad) reaches at least 4.5:1 on every
+  background (paper, surface, sunken, accent-soft) in both modes, and so does each badge's
+  text on its fill. tests/test_design_tokens.py checks this, so change a color there first.
+*/
+:root {
+  --paper: #faf7f2;
+  --surface: #fffdfa;
+  --sunken: #f2ece3;
+  --ink: #1a1613;
+  --muted: #5f554c;
+  --faint: #685d53;
+  --line: #e6ddd0;
+  --line-strong: #cfc2b0;
+  --accent: #b63f0d;
+  --accent-hover: #973309;
+  --accent-soft: #f8e3d4;
+  --accent-ink: #9c360b;
+  --on-accent: #ffffff;
+
+  --ok: #1c7443;
+  --on-ok: #ffffff;
+  --warn: #f0b43a;
+  --on-warn: #3a2800;
+  --bad: #b0233a;
+  --on-bad: #ffffff;
+  --idle: #675e56;
+  --on-idle: #ffffff;
+
+  --shadow: 0 1px 2px rgb(60 40 20 / 0.05);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #100e0d;
+  --surface: #1a1715;
+  --sunken: #141210;
+  --ink: #f7f3ee;
+  --muted: #bcb1a6;
+  --faint: #a59a8e;
+  --line: #2e2824;
+  --line-strong: #463d36;
+  --accent: #f08a4b;
+  --accent-hover: #f5a06b;
+  --accent-soft: #3a2418;
+  --accent-ink: #f5a06b;
+  --on-accent: #1a1613;
+
+  --ok: #4ade80;
+  --on-ok: #052e16;
+  --warn: #fbbf24;
+  --on-warn: #2b1d00;
+  --bad: #fb7185;
+  --on-bad: #4c0519;
+  --idle: #a8a09a;
+  --on-idle: #1a1613;
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+@theme inline {
+  /* IBM Plex Sans carries the whole interface. Fraunces is for titles and headings only. */
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces Variable", "Fraunces", ui-serif, Georgia, serif;
+
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --color-on-ok: var(--on-ok);
+  --color-warn: var(--warn);
+  --color-on-warn: var(--on-warn);
+  --color-bad: var(--bad);
+  --color-on-bad: var(--on-bad);
+  --color-idle: var(--idle);
+  --color-on-idle: var(--on-idle);
+
+  --shadow-card: var(--shadow);
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    /* Every number in the interface lines up in columns. */
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    font-variant-numeric: normal;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+  }
+
+  dialog::backdrop {
+    background: rgb(20 14 10 / 0.45);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
