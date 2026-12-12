@@ -108,15 +108,20 @@ function HostedKey() {
         <h3 className="text-[19px] leading-snug">Anthropic API key</h3>
         {hosted.visitor_key ? (
           <Badge tone="ok">Your key, this session</Badge>
-        ) : (
+        ) : runs.configured ? (
           <Badge tone="warn">Owner's key, small runs</Badge>
+        ) : (
+          <Badge tone="warn">No key yet</Badge>
         )}
       </div>
       <p className="mt-2 max-w-[72ch] text-sm text-muted">
         {hosted.visitor_key
           ? "Runs use your key, at the size set in Model and budgets, with no daily limit. The server holds the key in memory for this browser only. It is never saved, logged or shown again, and it is forgotten after " +
             `${hosted.key_ttl_minutes} idle minutes.`
-          : `Without a key of your own, runs use the owner's key: ${runs.left} of ${runs.per_day} left today for all visitors, each researching one competitor or one lead with ${hosted.small_run.model} and a few searches.`}
+          : runs.configured
+            ? `Without a key of your own, runs use the owner's key: ${runs.left} of ${runs.per_day} left today for all visitors, each researching one competitor or one lead with ${hosted.small_run.model} and a few searches.`
+            : "Add your own key to run the agents. The server holds it in memory for this browser only. It is never saved, logged or shown again, and it is forgotten after " +
+              `${hosted.key_ttl_minutes} idle minutes.`}
       </p>
 
       {hosted.visitor_key ? (

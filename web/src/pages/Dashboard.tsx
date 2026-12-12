@@ -219,7 +219,10 @@ function LastBatch({ batch, run, disabled }: { batch: BatchCard | null; run: () 
 function Loaded({ board }: { board: Board }) {
   const { status, running } = useApp();
   const [confirming, setConfirming] = useState<AgentName | null>(null);
-  const blocked = running || status?.api_key === "missing" || Boolean(status?.config_error);
+  const blocked =
+    running ||
+    (status?.api_key === "missing" && !status.hosted) ||
+    Boolean(status?.config_error);
   const first = board.by_day[0]?.date;
   const total = board.by_day.reduce((sum, day) => sum + day.cost, 0);
 

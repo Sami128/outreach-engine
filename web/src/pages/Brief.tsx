@@ -214,7 +214,7 @@ export function Brief() {
   const competitors = list.data?.competitors ?? [];
   const blocked =
     running ||
-    status?.api_key === "missing" ||
+    (status?.api_key === "missing" && !status.hosted) ||
     Boolean(status?.config_error) ||
     Boolean(list.data?.competitors_error);
   const runButton = (

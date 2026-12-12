@@ -865,7 +865,10 @@ export function Leads() {
     if (end?.type === "finished" && end.status !== "failed") setParams({}, { replace: true });
   }, [running, ours, events, setParams]);
 
-  const blocked = running || status?.api_key === "missing" || Boolean(status?.config_error);
+  const blocked =
+    running ||
+    (status?.api_key === "missing" && !status.hosted) ||
+    Boolean(status?.config_error);
 
   return (
     <>
