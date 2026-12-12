@@ -2,7 +2,7 @@
 
 **Two AI Agents for a One-Person Marketing Business: Competitor Briefs and Researched Lead Follow-Ups**
 
-Outreach Engine researches a consultant's competitors and new leads on the web, then writes a weekly competitive brief and a short follow-up email for each lead, in the consultant's own voice. It only drafts. Nothing is ever sent. It is a web app on the Claude API, built with Claude Code (AI-assisted coding), and ported from an agent system I first built in Claude Cowork.
+Outreach Engine researches a consultant's competitors and new leads on the web, then writes a weekly competitive brief and a short follow-up email for each lead, in the consultant's own voice. It only drafts. Nothing is ever sent. It is a web app on the Claude API, built with Claude Code, and ported from an agent system I first built in Claude Cowork.
 
 [Live demo](https://outreach-engine-vvzl.onrender.com) · [Portfolio](https://sami128.github.io/#outreach-engine) · [Full guide](docs/GUIDE.md)
 
