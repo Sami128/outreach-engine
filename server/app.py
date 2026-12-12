@@ -503,7 +503,8 @@ def create_app(
     if static_dir is not None and (static_dir / "index.html").is_file():
         app.mount("/assets", StaticFiles(directory=static_dir / "assets"), name="assets")
 
-        @app.get("/{path:path}")
+        # HEAD too, so link checkers and uptime monitors get 200 instead of 405.
+        @app.api_route("/{path:path}", methods=["GET", "HEAD"])
         def page(path: str) -> FileResponse:
             # A real file (favicon) is served as itself; any other path is a client-side
             # route, which the single page handles.
