@@ -1,0 +1,38 @@
+# Marketing Engine settings. Secrets never go here; they live in .env.
+
+llm:
+  provider: anthropic        # Only "anthropic" is implemented. Others plug into src/llm/.
+  model: claude-sonnet-5-5   # The one place to change the model.
+  max_tokens: 16000          # Output cap per model call.
+  effort: high               # low | medium | high | xhigh | max. Trades depth for cost.
+  # Search budget for a run. Each search is billed, and the model is told this number.
+  # It is enforced per API request: a run the server pauses and resumes can exceed it
+  # by one search per resume.
+  web_search_max_uses: 20
+  # How many pages the model may open with web fetch per run. 0 turns fetch off.
+  # A fetch has no per-use fee; the page text is billed as input tokens, so the
+  # second setting caps roughly how much of each page is read.
+  web_fetch_max_uses: 10
+  web_fetch_max_content_tokens: 5000
+  # During a run the model works in steps and re-reads everything gathered so far at
+  # each one. With caching on, those re-reads are billed at a small fraction of the
+  # normal input price. It only helps within a run: a cache lasts five minutes.
+  prompt_caching: true
+  # Have the model call search and fetch directly. With false it may run them inside a
+  # code sandbox to filter the results first: fewer tokens, but a search that fails or
+  # is refused in there never reaches the app, so no warning can be shown.
+  direct_tool_calls: true
+
+lead_followup:
+  # Research budget for ONE lead. The lead follow-up agent makes one request per lead,
+  # so a file of 10 leads can use up to 10 times these numbers.
+  web_search_max_uses: 5
+  web_fetch_max_uses: 3
+
+brand_brain:
+  # Files expected in brand-brain/. Any other .md file there is loaded too.
+  files:
+    - voice-guide.md
+    - offers.md
+    - ideal-client-profile.md
+    - content-examples.md
