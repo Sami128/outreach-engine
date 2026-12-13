@@ -1,10 +1,10 @@
-# Outreach Engine
+# Marketing Engine
 
 **Two AI Agents for a One-Person Marketing Business: Competitor Briefs and Researched Lead Follow-Ups**
 
-Outreach Engine researches a consultant's competitors and new leads on the web, then writes a weekly competitive brief and a short follow-up email for each lead, in the consultant's own voice. It only drafts. Nothing is ever sent. It is a web app on the Claude API, built with Claude Code.
-
-[Live demo](https://outreach-engine-vvzl.onrender.com) · [Portfolio](https://sami128.github.io/#outreach-engine) · [Full guide](docs/GUIDE.md)
+Marketing Engine researches a consultant's competitors and new leads on the web, then writes a weekly competitive brief and a short follow-up email for each lead, in the consultant's own voice. It only drafts. Nothing is ever sent. It is a web app on the Claude API, built with Claude Code.
+ 
+[Live demo](https://outreach-engine-vvzl.onrender.com) · [Portfolio](https://sami128.github.io/#outreach-engine) · [Full guide](docs/GUIDE.md) · [Demo video](https://www.youtube.com/watch?v=9TJqnH_t0qo)
 
 The demo opens on sample data: a fictional positioning consultant, five made-up leads, and three real content agencies researched from their public pages. Every page already shows the results of real runs. To run the agents yourself, add your own Anthropic API key in Settings; the server holds it in memory for your browser session only and never saves it. It runs on a free host that sleeps when idle, so the first visit can take about a minute to load.
 
